@@ -4,9 +4,10 @@ import { Register, Login, AccessToken } from "../util/auth";
 const Router = express.Router();
 
 Router.post("/", (req: Request, res: Response) => {
+  //can possibly target refresh_token and not refresh-token
   const refreshToken = req.cookies.refresh_token;
   if (!refreshToken) {
-    res.sendStatus(401);
+    return res.sendStatus(401);
   }
 
   const accessToken = AccessToken(refreshToken);

@@ -1,0 +1,104 @@
+"use client";
+import React, { useEffect, useRef, useState } from "react";
+import axios from "axios";
+import Image from "next/image";
+
+import { AutocompleteInterface } from "../../types/api";
+
+function Searchbar() {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const [results, setResults] = useState<Array<AutocompleteInterface> | null>(
+    null
+  );
+  const [focus, setFocus] = useState<Boolean>(false);
+
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.addEventListener("input", async (e) => {
+        const result = await axios.get(
+          "http://localhost:4000/autocomplete?q=" +
+            encodeURIComponent((e.target as HTMLInputElement).value)
+        );
+        if (
+          !result ||
+          result === null ||
+          result.status === 404 ||
+          result.data == "OK"
+        ) {
+          setResults(null);
+          return;
+        }
+
+        setResults(result.data as Array<AutocompleteInterface>);
+      });
+
+      inputRef.current.addEventListener("focusin", (e) => {
+        setFocus(true);
+      });
+    }
+
+    if (searchRef.current) {
+      searchRef.current.addEventListener("focusout", (e) => {
+        setTimeout(() => {
+          if (
+            document.activeElement &&
+            searchRef.current?.contains(document.activeElement)
+          ) {
+            return false;
+          }
+          setFocus(false);
+        }, 0);
+      });
+    }
+  }, []);
+
+  return (
+    <div
+      className="w-fit h-full pt-2 flex flex-col items-start justify-start overflow-visible"
+      ref={searchRef}
+    >
+      <form className="w-fit">
+        <input
+          ref={inputRef}
+          id="search-input"
+          type="text"
+          className="bg-white px-2 py-1 rounded-md w-[50vw] placeholder:text-neutral-500 text-black"
+          placeholder="Search"
+        />
+      </form>
+      {results != null && focus && (
+        <div className="h-fit pb-[200px] w-full mt-2 bg-white z-20 text-black rounded-md">
+          <ul className="w-[50vw]">
+            {results &&
+              results.map((result, i) => {
+                return (
+                  <li key={i} className="hover:bg-neutral-200">
+                    <a
+                      href={"/game/" + result.id}
+                      className="flex items-center justify-start h-[50px]"
+                    >
+                      <Image
+                        src={
+                          "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/" +
+                          result.id +
+                          "/capsule_231x87.jpg"
+                        }
+                        alt="Game image"
+                        width={120}
+                        height={120}
+                        className="mr-2 w-auto h-full scale-95 rounded-md"
+                      />
+                      {result.title} {result.release_year}
+                    </a>
+                  </li>
+                );
+              })}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default Searchbar;
