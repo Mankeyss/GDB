@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import { hash, compare } from "./hash";
 require("dotenv").config();
 
-const jwt_key = process.env.JWT_PRIVATE_KEY;
+const jwt_key = process.env.JWT_KEY;
 
 export async function Register(
   mail: string,
@@ -36,12 +36,11 @@ export async function Register(
       }
       const id = userRow[0].id;
 
-      return jwt.sign(id, jwt_key, { algorithm: "RS256", expiresIn: "1h" });
+      return jwt.sign({ id }, jwt_key, { algorithm: "HS256", expiresIn: "1h" });
     });
 
     return token;
-  } catch (e: any) {
-    console.error(e);
+  } catch {
     return null;
   }
 }
@@ -50,23 +49,46 @@ export async function Login(
   mail: string,
   password: string
 ): Promise<string | null> {
-  sql.begin(() => {});
-
-  const exists: Boolean =
-    (await sql`SELECT COUNT(*) FROM users WHERE mail = ${mail}`).length == 1;
-  if (!exists) {
-    return null;
-  }
-  const { hash, id } = (
-    await sql`SELECT hash, id FROM users WHERE mail = ${mail}`
-  )[0]!;
-  if (!compare(hash, password)) {
-    return null;
-  }
-
   if (!jwt_key) {
     return null;
   }
 
-  return jwt.sign(id, jwt_key, { algorithm: "RS256", expiresIn: "1h" });
+  try {
+    const token = await sql.begin(async (sql) => {
+      const result = await sql`SELECT COUNT(*) FROM users WHERE mail = ${mail}`;
+
+      if (!result[0] || result[0].count === undefined) {
+        throw new Error("Unexpected query result: no rows or count missing");
+      }
+
+      const exists: boolean = Number(result[0].count) === 1;
+
+      if (!exists) {
+        throw new Error("User with email does not exists!");
+      }
+
+      const userRow =
+        await sql`SELECT id, hash FROM users WHERE mail = ${mail}`;
+      if (
+        !userRow[0] ||
+        userRow[0].id === undefined ||
+        userRow[0].hash === undefined
+      ) {
+        throw new Error("Failed to retrieve new user ID or hash");
+      }
+
+      const hash = userRow[0].hash;
+      if (!(await compare(password, hash))) {
+        throw new Error("Password not correct");
+      }
+
+      const id = userRow[0].id;
+
+      return jwt.sign({ id }, jwt_key, { algorithm: "HS256", expiresIn: "1h" });
+    });
+
+    return token;
+  } catch {
+    return null;
+  }
 }
