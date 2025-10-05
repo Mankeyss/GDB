@@ -35,6 +35,9 @@ export async function Register(
         throw new Error("Failed to retrieve new user ID");
       }
       const id = userRow[0].id;
+      if (!id) {
+        throw new Error("Id does not exist");
+      }
 
       return jwt.sign({ id }, jwt_key, { algorithm: "HS256", expiresIn: "1h" });
     });
@@ -88,6 +91,21 @@ export async function Login(
     });
 
     return token;
+  } catch {
+    return null;
+  }
+}
+
+export function AccessToken(refreshToken: string) {
+  if (!jwt_key) {
+    return null;
+  }
+
+  try {
+    return jwt.sign({ refreshToken }, jwt_key, {
+      algorithm: "HS256",
+      expiresIn: "15m",
+    });
   } catch {
     return null;
   }
