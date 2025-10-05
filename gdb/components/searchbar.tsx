@@ -89,7 +89,7 @@ function Searchbar() {
                         height={120}
                         className="mr-2 w-auto h-full scale-95 rounded-md"
                       />
-                      {result.title} {result.release_year}
+                      {result.title}
                     </a>
                   </li>
                 );
