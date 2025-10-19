@@ -13,6 +13,8 @@ function Searchbar() {
   );
   const [focus, setFocus] = useState<Boolean>(false);
 
+  const [focusedGame, setFocusedGame] = useState<number>(0);
+
   useEffect(() => {
     if (inputRef.current) {
       inputRef.current.addEventListener("input", async (e) => {
@@ -20,6 +22,9 @@ function Searchbar() {
           "http://localhost:4000/autocomplete?q=" +
             encodeURIComponent((e.target as HTMLInputElement).value)
         );
+
+        setFocusedGame(0);
+
         if (
           !result ||
           result === null ||
@@ -51,6 +56,21 @@ function Searchbar() {
         }, 0);
       });
     }
+
+    document.addEventListener("keydown", (e: KeyboardEvent) => {
+      //Limit 0 - results.length
+      if (e.key === "ArrowUp") {
+        if (focusedGame > 0) {
+          setFocusedGame(focusedGame - 1);
+        }
+      } else if (e.key === "ArrowDown") {
+        if (!results) return;
+        if (results.length - 1 < focusedGame) {
+          setFocusedGame(focusedGame + 1);
+        }
+      } else if (e.key === "Enter") {
+      }
+    });
   }, []);
 
   return (
@@ -72,11 +92,15 @@ function Searchbar() {
           <ul className="w-[50vw]">
             {results &&
               results.map((result, i) => {
+                const isGameFocused = i === focusedGame;
                 return (
                   <li key={i} className="hover:bg-neutral-200">
                     <a
                       href={"/game/" + result.id}
                       className="flex items-center justify-start h-[50px]"
+                      style={{
+                        backgroundColor: isGameFocused ? "#e5e5e5" : "",
+                      }}
                     >
                       <Image
                         src={
