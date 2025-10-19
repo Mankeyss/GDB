@@ -1,6 +1,7 @@
 import sql from "../util/db";
 import jwt from "jsonwebtoken";
 import { hash, compare } from "./hash";
+import { Request, Response } from "express";
 require("dotenv").config();
 
 const jwt_key = process.env.JWT_KEY;
@@ -109,4 +110,17 @@ export function AccessToken(refreshToken: string) {
   } catch {
     return null;
   }
+}
+
+export function ValidateToken(req: Request, res: Response, next: Function) {
+  if (!jwt_key) {
+    return res.sendStatus(500);
+  }
+
+  const accessToken = req.cookies.access_token;
+
+  try {
+    jwt.verify(accessToken, jwt_key);
+  } catch {}
+  return next();
 }
