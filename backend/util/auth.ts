@@ -121,6 +121,9 @@ export function ValidateToken(req: Request, res: Response, next: Function) {
 
   try {
     jwt.verify(accessToken, jwt_key);
-  } catch {}
+    //req.user_id = "";
+  } catch {
+    return res.sendStatus(401);
+  }
   return next();
 }
