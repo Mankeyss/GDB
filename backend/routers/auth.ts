@@ -37,15 +37,16 @@ Router.post("/register", async (req: Request, res: Response) => {
     if (accessToken === null) {
       return res
         .status(200)
-        .cookie("refresh-token", refreshToken, { httpOnly: true })
+        .cookie("refresh-token", refreshToken, { httpOnly: true, path: "/" })
         .send();
     } else {
       return res
         .status(200)
-        .cookie("refresh-token", refreshToken, { httpOnly: true })
+        .cookie("refresh-token", refreshToken, { httpOnly: true, path: "/" })
         .cookie("access-token", accessToken, {
           httpOnly: true,
           maxAge: 15 * 60 * 1000,
+          path: "/",
         })
         .send();
     }
@@ -70,15 +71,16 @@ Router.post("/login", async (req: Request, res: Response) => {
     if (accessToken === null) {
       return res
         .status(200)
-        .cookie("refresh-token", refreshToken, { httpOnly: true })
+        .cookie("refresh-token", refreshToken, { httpOnly: true, path: "/" })
         .send();
     } else {
       return res
         .status(200)
-        .cookie("refresh-token", refreshToken, { httpOnly: true })
+        .cookie("refresh-token", refreshToken, { httpOnly: true, path: "/" })
         .cookie("access-token", accessToken, {
           httpOnly: true,
           maxAge: 15 * 60 * 1000,
+          path: "/",
         })
         .send();
     }
