@@ -1,5 +1,6 @@
 import React from "react";
 import Searchbar from "./searchbar";
+import Link from "next/link";
 
 function NavBar() {
   return (
@@ -10,7 +11,7 @@ function NavBar() {
       <Searchbar />
       <div>
         {/*<p>Gameslist</p>*/}
-        <a href="/login">Sign in</a>
+        <Link href="/login">Sign in</Link>
       </div>
     </div>
   );

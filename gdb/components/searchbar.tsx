@@ -12,7 +12,7 @@ function Searchbar() {
   const [results, setResults] = useState<Array<AutocompleteInterface> | null>(
     null
   );
-  const [focus, setFocus] = useState<Boolean>(false);
+  const [focus, setFocus] = useState<boolean>(false);
 
   const [focusedGame, setFocusedGame] = useState<number>(0);
 

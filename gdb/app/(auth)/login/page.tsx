@@ -57,7 +57,8 @@ function Login() {
           </button>
         </form>
         <a href="/register" className="mt-5">
-          Don't have an account? <span className="text-blue-400">Sign up</span>
+          Don&apos;t have an account?{" "}
+          <span className="text-blue-400">Sign up</span>
         </a>
       </div>
     </div>
