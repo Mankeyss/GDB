@@ -20,7 +20,7 @@ const GameInformation: React.FC<GameInformationInterface> = ({ id }) => {
     }
 
     GetData();
-  }, []);
+  }, [id]);
 
   return (
     <div>

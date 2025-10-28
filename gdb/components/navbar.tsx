@@ -5,9 +5,9 @@ import Link from "next/link";
 function NavBar() {
   return (
     <div className="h-[50px] bg-neutral-800 flex items-center justify-between px-5 overflow-visible">
-      <a className="text-white text-xl" href="/">
+      <Link className="text-white text-xl" href="/">
         GDB
-      </a>
+      </Link>
       <Searchbar />
       <div>
         {/*<p>Gameslist</p>*/}
