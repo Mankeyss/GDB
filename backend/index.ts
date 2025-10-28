@@ -30,3 +30,6 @@ app.use("/auth", authRouter);
 
 import autocompleteRouter from "./routers/autocomplete";
 app.use("/autocomplete", autocompleteRouter);
+
+import gameRouter from "./routers/game";
+app.use("/game", gameRouter);
