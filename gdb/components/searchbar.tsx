@@ -54,13 +54,13 @@ function Searchbar() {
         setResults(result.data as Array<AutocompleteInterface>);
       });
 
-      inputRef.current.addEventListener("focusin", (e) => {
+      inputRef.current.addEventListener("focusin", () => {
         setFocus(true);
       });
     }
 
     if (searchRef.current) {
-      searchRef.current.addEventListener("focusout", (e) => {
+      searchRef.current.addEventListener("focusout", () => {
         setTimeout(() => {
           if (
             document.activeElement &&
