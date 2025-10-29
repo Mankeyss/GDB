@@ -5,6 +5,7 @@ import Image from "next/image";
 
 import { AutocompleteInterface } from "../../types/api";
 import { redirect } from "next/navigation";
+import baseUrl from "@/util/url";
 
 function Searchbar() {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -35,7 +36,8 @@ function Searchbar() {
     if (inputRef.current) {
       inputRef.current.addEventListener("input", async (e) => {
         const result = await axios.get(
-          "http://localhost:4000/autocomplete?q=" +
+          baseUrl +
+            "/autocomplete?q=" +
             encodeURIComponent((e.target as HTMLInputElement).value)
         );
 
