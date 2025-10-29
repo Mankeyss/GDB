@@ -4,7 +4,7 @@ import axios from "axios";
 import Image from "next/image";
 
 import { AutocompleteInterface } from "../../types/api";
-import { redirect } from "next/navigation";
+import { redirect, RedirectType } from "next/navigation";
 import baseUrl from "@/util/url";
 
 function Searchbar() {
@@ -21,12 +21,16 @@ function Searchbar() {
     (e: KeyboardEvent) => {
       if (!results) return;
 
+      if (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "Enter") {
+        e.preventDefault();
+      }
+
       if (e.key === "ArrowUp") {
         setFocusedGame((prev) => Math.max(prev - 1, 0));
       } else if (e.key === "ArrowDown") {
         setFocusedGame((prev) => Math.min(prev + 1, results.length - 1));
       } else if (e.key === "Enter") {
-        redirect("/game/" + results[focusedGame].id);
+        window.location.href = "/game/" + results[focusedGame].id;
       }
     },
     [results, focusedGame]
@@ -86,7 +90,12 @@ function Searchbar() {
       className="w-fit h-full pt-2 flex flex-col items-start justify-start overflow-visible"
       ref={searchRef}
     >
-      <form className="w-fit">
+      <form
+        className="w-fit"
+        onSubmit={(e) => {
+          e.preventDefault();
+        }}
+      >
         <input
           ref={inputRef}
           id="search-input"
