@@ -1,6 +1,7 @@
 "use client";
 import React, { useRef } from "react";
 import axios from "axios";
+import baseUrl from "@/util/url";
 
 function Login() {
   const mailRef = useRef<HTMLInputElement | null>(null);
@@ -12,7 +13,7 @@ function Login() {
     const mail = mailRef.current.value;
     const password = passwordRef.current.value;
 
-    axios.post("http://localhost:4000/auth/login", {
+    axios.post(baseUrl + "/auth/login", {
       mail: mail,
       password: password,
     });
@@ -57,7 +58,8 @@ function Login() {
           </button>
         </form>
         <a href="/register" className="mt-5">
-          Don't have an account? <span className="text-blue-400">Sign up</span>
+          Don&apos;t have an account?{" "}
+          <span className="text-blue-400">Sign up</span>
         </a>
       </div>
     </div>

@@ -1,9 +1,11 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
 import Image from "next/image";
 
 import { AutocompleteInterface } from "../../types/api";
+import { redirect, RedirectType } from "next/navigation";
+import baseUrl from "@/util/url";
 
 function Searchbar() {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -11,15 +13,35 @@ function Searchbar() {
   const [results, setResults] = useState<Array<AutocompleteInterface> | null>(
     null
   );
-  const [focus, setFocus] = useState<Boolean>(false);
+  const [focus, setFocus] = useState<boolean>(false);
 
   const [focusedGame, setFocusedGame] = useState<number>(0);
+
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent) => {
+      if (!results) return;
+
+      if (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "Enter") {
+        e.preventDefault();
+      }
+
+      if (e.key === "ArrowUp") {
+        setFocusedGame((prev) => Math.max(prev - 1, 0));
+      } else if (e.key === "ArrowDown") {
+        setFocusedGame((prev) => Math.min(prev + 1, results.length - 1));
+      } else if (e.key === "Enter") {
+        window.location.href = "/game/" + results[focusedGame].id;
+      }
+    },
+    [results, focusedGame]
+  );
 
   useEffect(() => {
     if (inputRef.current) {
       inputRef.current.addEventListener("input", async (e) => {
         const result = await axios.get(
-          "http://localhost:4000/autocomplete?q=" +
+          baseUrl +
+            "/autocomplete?q=" +
             encodeURIComponent((e.target as HTMLInputElement).value)
         );
 
@@ -38,13 +60,13 @@ function Searchbar() {
         setResults(result.data as Array<AutocompleteInterface>);
       });
 
-      inputRef.current.addEventListener("focusin", (e) => {
+      inputRef.current.addEventListener("focusin", () => {
         setFocus(true);
       });
     }
 
     if (searchRef.current) {
-      searchRef.current.addEventListener("focusout", (e) => {
+      searchRef.current.addEventListener("focusout", () => {
         setTimeout(() => {
           if (
             document.activeElement &&
@@ -56,29 +78,24 @@ function Searchbar() {
         }, 0);
       });
     }
-
-    document.addEventListener("keydown", (e: KeyboardEvent) => {
-      //Limit 0 - results.length
-      if (e.key === "ArrowUp") {
-        if (focusedGame > 0) {
-          setFocusedGame(focusedGame - 1);
-        }
-      } else if (e.key === "ArrowDown") {
-        if (!results) return;
-        if (results.length - 1 < focusedGame) {
-          setFocusedGame(focusedGame + 1);
-        }
-      } else if (e.key === "Enter") {
-      }
-    });
   }, []);
+
+  useEffect(() => {
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [handleKeyDown]);
 
   return (
     <div
       className="w-fit h-full pt-2 flex flex-col items-start justify-start overflow-visible"
       ref={searchRef}
     >
-      <form className="w-fit">
+      <form
+        className="w-fit"
+        onSubmit={(e) => {
+          e.preventDefault();
+        }}
+      >
         <input
           ref={inputRef}
           id="search-input"
