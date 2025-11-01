@@ -2,18 +2,18 @@ import express from "express";
 import bodyParser from "body-parser";
 import cookieParser from "cookie-parser";
 import cors from "cors";
-import rateLimiter from "express-rate-limit";
+//import rateLimiter from "express-rate-limit";
 import serverless from "serverless-http";
 
 const app = express();
 
 require("dotenv").config();
 
-const limiter = rateLimiter({
+/*const limiter = rateLimiter({
   windowMs: 60 * 60 * 1000,
   limit: 500,
   message: "Too many requests",
-});
+});*/
 
 const allowedOrigins = [
   "https://gdb-0.vercel.app",
@@ -45,7 +45,7 @@ const corsOptions =
 app.use(bodyParser.json());
 app.use(cookieParser());
 app.use(cors(corsOptions));
-app.use(limiter);
+//app.use(limiter);
 
 /*app.listen(port, () => {
   console.log(`Server listening on port ${port}`);
