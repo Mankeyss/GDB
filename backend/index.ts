@@ -33,3 +33,6 @@ app.use("/autocomplete", autocompleteRouter);
 
 import gameRouter from "./routers/game";
 app.use("/game", gameRouter);
+
+import feedRouter from "./routers/feed";
+app.use("/feed", feedRouter);

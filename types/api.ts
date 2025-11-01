@@ -27,3 +27,9 @@ export type imageType = {
   image_id: string;
   url: string;
 };
+
+export interface FeedInterface {
+  title: string;
+  release_year: number;
+  id: string;
+}

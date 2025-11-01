@@ -4,12 +4,18 @@ import Image from "next/image";
 interface GameCardInterface {
   title: string;
   year: number;
+  id: string;
 }
 
-const GameCard: React.FC<GameCardInterface> = ({ title, year }) => {
+const GameCard: React.FC<GameCardInterface> = ({ title, year, id }) => {
   return (
-    <div className="w-[200px] h-[200px] bg-neutral-800 rounded-md overflow-hidden">
-      <Image src={""} alt="" height={87} width={231} />
+    <div className="min-w-[170px] min-h-[250px] w-[170px] h-[250px] bg-neutral-800 rounded-md overflow-hidden">
+      <Image
+        src={`https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${id}/header.jpg?t=1749053861`}
+        alt=""
+        height={87}
+        width={231}
+      />
       <div className="pl-2 pr-2 flex flex-col items-center justify-between h-[calc(100%-75px)]">
         <p className="mt-1">
           {title} <span className="text-neutral-400">{year}</span>
