@@ -16,6 +16,7 @@ require("dotenv").config();
 });*/
 
 const allowedOrigins = [
+  "http://localhost:3000",
   "https://gdb-0.vercel.app",
   "https://gdb-git-development-mankeyss-projects.vercel.app",
 ];
@@ -24,27 +25,32 @@ app.set("trust proxy", 1);
 
 const env = process.env.NODE_ENV || "development";
 
-const corsOptions =
-  env === "production"
-    ? {
-        origin: function (
-          origin: string | undefined,
-          callback: (err: Error | null, allow?: boolean) => void
-        ) {
-          if (!origin || allowedOrigins.includes(origin)) {
-            callback(null, true);
-          } else {
-            console.error("Origin: " + origin);
-            callback(new Error("Not allowed by CORS"));
-          }
-        },
-        credentials: true,
-      }
-    : { origin: "http://localhost:3000", credentials: true };
+if (env !== "production") {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => {
+    console.log(`Server listening on port ${port}`);
+  });
+}
+
+const corsOptions = {
+  origin: function (
+    origin: string | undefined,
+    callback: (err: Error | null, allow?: boolean) => void
+  ) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      console.error("Origin: " + origin);
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  credentials: true,
+};
+
+app.use(cors(corsOptions));
 
 app.use(bodyParser.json());
 app.use(cookieParser());
-app.use(cors(corsOptions));
 //app.use(limiter);
 
 /*app.listen(port, () => {
@@ -62,13 +68,6 @@ app.use("/game", gameRouter);
 
 import feedRouter from "./routers/feed";
 app.use("/feed", feedRouter);
-
-if (env !== "production") {
-  const port = process.env.PORT || 3000;
-  app.listen(port, () => {
-    console.log(`Server listening on port ${port}`);
-  });
-}
 
 const handler = serverless(app);
 export default handler;
