@@ -14,7 +14,9 @@ function Feed() {
 
   useEffect(() => {
     async function getFeed() {
-      const response = await axios.get(baseUrl + "/feed");
+      const response = await axios.get(baseUrl + "/feed", {
+        withCredentials: true,
+      });
       if (response.status !== 200) {
         setFeed(null);
       } else {
