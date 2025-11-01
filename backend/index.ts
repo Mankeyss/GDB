@@ -18,7 +18,7 @@ const limiter = rateLimiter({
 
 const allowedOrigins = [
   "https://gdb-0.vercel.app",
-  "https://gdb-git-development-mankeyss-projects.vercel.app/",
+  "https://gdb-git-development-mankeyss-projects.vercel.app",
 ];
 
 const env = process.env.NODE_ENV || "development";
