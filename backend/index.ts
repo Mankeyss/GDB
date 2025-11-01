@@ -70,4 +70,5 @@ if (env !== "production") {
   });
 }
 
-export const handler = serverless(app);
+const handler = serverless(app);
+export default handler;
