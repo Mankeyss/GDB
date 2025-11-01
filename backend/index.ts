@@ -16,9 +16,14 @@ const limiter = rateLimiter({
   message: "Too many requests",
 });
 
+const env = process.env.NODE_ENV || "development";
+
+const corsOptions =
+  env === "production" ? { origin: "https://gdb-0.vercel.app" } : {};
+
 app.use(bodyParser.json());
 app.use(cookieParser());
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(limiter);
 
 app.listen(port, () => {
