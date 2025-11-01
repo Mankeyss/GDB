@@ -16,10 +16,28 @@ const limiter = rateLimiter({
   message: "Too many requests",
 });
 
+const allowedOrigins = [
+  "https://gdb-0.vercel.app",
+  "https://gdb-git-development-mankeyss-projects.vercel.app/",
+];
+
 const env = process.env.NODE_ENV || "development";
 
 const corsOptions =
-  env === "production" ? { origin: "https://gdb-0.vercel.app" } : {};
+  env === "production"
+    ? {
+        origin: function (
+          origin: string | undefined,
+          callback: (err: Error | null, allow?: boolean) => void
+        ) {
+          if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+          } else {
+            callback(new Error("Not allowed by CORS"));
+          }
+        },
+      }
+    : {};
 
 app.use(bodyParser.json());
 app.use(cookieParser());
