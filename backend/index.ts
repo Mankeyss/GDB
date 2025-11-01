@@ -16,7 +16,7 @@ const limiter = rateLimiter({
   message: "Too many requests",
 });
 
-/*const allowedOrigins = [
+const allowedOrigins = [
   "https://gdb-0.vercel.app",
   "https://gdb-git-development-mankeyss-projects.vercel.app",
 ];
@@ -36,14 +36,13 @@ const corsOptions =
             callback(new Error("Not allowed by CORS"));
           }
         },
+        credentials: true,
       }
-    : {};*/
+    : { origin: "http://localhost:3000", credentials: true };
 
 app.use(bodyParser.json());
 app.use(cookieParser());
-app.use(
-  cors({ origin: "https://gdb-git-development-mankeyss-projects.vercel.app" })
-);
+app.use(cors(corsOptions));
 app.use(limiter);
 
 app.listen(port, () => {

@@ -13,10 +13,14 @@ function Login() {
     const mail = mailRef.current.value;
     const password = passwordRef.current.value;
 
-    axios.post(baseUrl + "/auth/login", {
-      mail: mail,
-      password: password,
-    });
+    axios.post(
+      baseUrl + "/auth/login",
+      {
+        mail: mail,
+        password: password,
+      },
+      { withCredentials: true }
+    );
   }
 
   return (
