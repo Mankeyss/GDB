@@ -3,12 +3,11 @@ import bodyParser from "body-parser";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import rateLimiter from "express-rate-limit";
+import serverless from "serverless-http";
 
 const app = express();
 
 require("dotenv").config();
-
-const port = process.env.PORT || 3000;
 
 const limiter = rateLimiter({
   windowMs: 60 * 60 * 1000,
@@ -48,9 +47,9 @@ app.use(cookieParser());
 app.use(cors(corsOptions));
 app.use(limiter);
 
-app.listen(port, () => {
+/*app.listen(port, () => {
   console.log(`Server listening on port ${port}`);
-});
+});*/
 
 import authRouter from "./routers/auth";
 app.use("/auth", authRouter);
@@ -63,3 +62,12 @@ app.use("/game", gameRouter);
 
 import feedRouter from "./routers/feed";
 app.use("/feed", feedRouter);
+
+if (env !== "production") {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => {
+    console.log(`Server listening on port ${port}`);
+  });
+}
+
+export const handler = serverless(app);
