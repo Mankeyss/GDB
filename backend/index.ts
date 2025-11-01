@@ -21,6 +21,8 @@ const allowedOrigins = [
   "https://gdb-git-development-mankeyss-projects.vercel.app",
 ];
 
+app.set("trust proxy", 1);
+
 const env = process.env.NODE_ENV || "development";
 
 const corsOptions =
