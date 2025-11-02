@@ -47,7 +47,7 @@ if (env !== "production") {
   credentials: true,
 };*/
 
-app.use((req, res, next) => {
+/*app.use((req, res, next) => {
   const origin = req.headers.origin;
 
   if (origin && allowedOrigins.includes(origin)) {
@@ -68,7 +68,7 @@ app.use((req, res, next) => {
   }
 
   return next();
-});
+});*/
 
 app.use(bodyParser.json());
 app.use(cookieParser());
