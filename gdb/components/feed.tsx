@@ -3,7 +3,6 @@ import React, { useEffect, useRef, useState } from "react";
 import GameCard from "./gamecard";
 import { FeedInterface } from "../../types/api";
 import axios from "axios";
-import baseUrl from "@/util/url";
 
 function Feed() {
   const [feed, setFeed] = useState<FeedInterface[] | null>(null);
@@ -14,7 +13,7 @@ function Feed() {
 
   useEffect(() => {
     async function getFeed() {
-      const response = await axios.get(baseUrl + "/feed", {
+      const response = await axios.get("api/feed", {
         withCredentials: true,
       });
       if (response.status !== 200) {
