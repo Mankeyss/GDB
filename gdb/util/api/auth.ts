@@ -1,4 +1,4 @@
-import sql from "../util/db";
+import sql from "./db";
 import jwt from "jsonwebtoken";
 import { hash, compare } from "./hash";
 import { Request, Response } from "express";
