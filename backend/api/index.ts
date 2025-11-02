@@ -78,16 +78,16 @@ app.use(cookieParser());
   console.log(`Server listening on port ${port}`);
 });*/
 
-import authRouter from "./routers/auth";
+import authRouter from "../routers/auth";
 app.use("/auth", authRouter);
 
-import autocompleteRouter from "./routers/autocomplete";
+import autocompleteRouter from "../routers/autocomplete";
 app.use("/autocomplete", autocompleteRouter);
 
-import gameRouter from "./routers/game";
+import gameRouter from "../routers/game";
 app.use("/game", gameRouter);
 
-import feedRouter from "./routers/feed";
+import feedRouter from "../routers/feed";
 app.use("/feed", feedRouter);
 
 const handler = serverless(app);
