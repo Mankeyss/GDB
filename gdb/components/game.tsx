@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { GamePageInterface } from "../../types/api";
 import axios from "axios";
-import baseUrl from "@/util/url";
 import Image from "next/image";
 
 interface GameInformationInterface {
@@ -14,7 +13,7 @@ const GameInformation: React.FC<GameInformationInterface> = ({ id }) => {
 
   useEffect(() => {
     async function GetData() {
-      const response = await axios.get(baseUrl + "/game/" + id);
+      const response = await axios.get("/api/game/" + id);
 
       setGame(response.data as GamePageInterface);
     }
