@@ -1,7 +1,6 @@
 "use client";
 import React, { useRef } from "react";
 import axios from "axios";
-import baseUrl from "@/util/url";
 
 function Register() {
   const mailRef = useRef<HTMLInputElement | null>(null);
@@ -14,7 +13,7 @@ function Register() {
     const password = passwordRef.current.value;
 
     axios.post(
-      baseUrl + "/auth/register",
+      "/api/auth/register",
       {
         mail: mail,
         password: password,

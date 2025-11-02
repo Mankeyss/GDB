@@ -1,7 +1,6 @@
 "use client";
 import React, { useRef } from "react";
 import axios from "axios";
-import baseUrl from "@/util/url";
 
 function Login() {
   const mailRef = useRef<HTMLInputElement | null>(null);
@@ -14,7 +13,7 @@ function Login() {
     const password = passwordRef.current.value;
 
     axios.post(
-      baseUrl + "/auth/login",
+      "/api/auth/login",
       {
         mail: mail,
         password: password,
