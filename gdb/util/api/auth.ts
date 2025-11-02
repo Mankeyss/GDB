@@ -1,7 +1,7 @@
 import sql from "./db";
 import jwt from "jsonwebtoken";
 import { hash, compare } from "./hash";
-import { Request, Response } from "express";
+import { VercelRequest, VercelResponse } from "@vercel/node";
 require("dotenv").config();
 
 const jwt_key = process.env.JWT_KEY;
@@ -112,9 +112,10 @@ export function AccessToken(refreshToken: string) {
   }
 }
 
-export function ValidateToken(req: Request, res: Response, next: Function) {
+export function ValidateToken(req: VercelRequest, res: VercelResponse) {
   if (!jwt_key) {
-    return res.sendStatus(500);
+    return res.status(500).end();
+    return false;
   }
 
   const accessToken = req.cookies.access_token;
@@ -123,7 +124,8 @@ export function ValidateToken(req: Request, res: Response, next: Function) {
     jwt.verify(accessToken, jwt_key);
     //req.user_id = "";
   } catch {
-    return res.sendStatus(401);
+    return res.status(401).end();
+    return false;
   }
-  return next();
+  return true;
 }
