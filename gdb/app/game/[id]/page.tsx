@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import axios from "axios";
+import api from "@/util/api";
 import GameInformation from "@/components/game";
 import { Metadata } from "next";
 import { GamePageInterface } from "../../../../types/api";
@@ -10,8 +10,7 @@ export async function generateMetadata({
   params: { id: number };
 }): Promise<Metadata> {
   const { id } = await params;
-  const response = (await axios.get("/api/game/" + id))
-    .data as GamePageInterface;
+  const response = (await api.get("/api/game/" + id)).data as GamePageInterface;
 
   return {
     title: response.title,
