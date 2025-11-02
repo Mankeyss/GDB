@@ -1,4 +1,4 @@
-import express from "express";
+import express, { Request, Response } from "express";
 import bodyParser from "body-parser";
 import cookieParser from "cookie-parser";
 //import cors from "cors";
@@ -89,6 +89,11 @@ app.use("/game", gameRouter);
 
 import feedRouter from "../routers/feed";
 app.use("/feed", feedRouter);
+
+app.get("/", (req: Request, res: Response) => {
+  req;
+  res.status(200).send("Server is alive!");
+});
 
 const handler = serverless(app);
 export default handler;
