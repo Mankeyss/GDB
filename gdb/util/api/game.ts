@@ -1,4 +1,4 @@
-import sql from "./db";
+import sql from "./db.js";
 
 export default async function Game(id: string): Promise<Array<object> | null> {
   const gameRow =

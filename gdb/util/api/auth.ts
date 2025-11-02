@@ -1,6 +1,6 @@
-import sql from "./db";
+import sql from "./db.js";
 import jwt from "jsonwebtoken";
-import { hash, compare } from "./hash";
+import { hash, compare } from "./hash.js";
 import { VercelRequest, VercelResponse } from "@vercel/node";
 require("dotenv").config();
 

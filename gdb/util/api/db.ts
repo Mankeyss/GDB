@@ -1,5 +1,7 @@
 import postgres from "postgres";
-require("dotenv").config();
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
