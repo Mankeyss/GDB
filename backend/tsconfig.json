@@ -1,15 +1,16 @@
 {
   "compilerOptions": {
     // File structure
-    "rootDir": "./src",
+    "rootDir": ".",
     "outDir": "./dist",
 
     // Node.js targeting
-    "target": "esnext",
-    "module": "nodenext",
+    "target": "es2020",
+    "module": "commonjs",
     "lib": ["esnext"],
     "types": ["node"],
-    "moduleResolution": "nodenext",
+    "moduleResolution": "node",
+    "forceConsistentCasingInFileNames": true,
 
     // Emit options
     "sourceMap": true,
@@ -38,6 +39,6 @@
     "moduleDetection": "force",
     "skipLibCheck": true
   },
-  "include": ["src"],
+  "include": ["api/**/*", "routers/**/*"],
   "exclude": ["node_modules", "dist"]
 }

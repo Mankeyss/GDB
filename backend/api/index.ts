@@ -15,11 +15,11 @@ require("dotenv").config();
   message: "Too many requests",
 });*/
 
-const allowedOrigins = [
+/*const allowedOrigins = [
   "http://localhost:3000",
   "https://gdb-0.vercel.app",
   "https://gdb-git-development-mankeyss-projects.vercel.app",
-];
+];*/
 
 app.set("trust proxy", 1);
 
