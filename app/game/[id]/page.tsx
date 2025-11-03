@@ -9,14 +9,20 @@ export async function generateMetadata({
 }: {
   params: { id: number };
 }): Promise<Metadata> {
-  const { id } = await params;
-  const response = (await api.get("/api/game/" + id)).data as GamePageInterface;
+  try {
+    const { id } = await params;
+    const response = (await api.get("/api/game/" + id))
+      .data as GamePageInterface;
 
-  return {
-    title: response.title,
-    description: response.description,
-    openGraph: { title: response.title },
-  };
+    return {
+      title: response.title,
+      description: response.description,
+      openGraph: { title: response.title },
+    };
+  } catch (e: any) {
+    console.error(e);
+    return {};
+  }
 }
 
 async function Game({ params }: { params: { id: number } }) {
