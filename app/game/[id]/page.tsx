@@ -1,8 +1,7 @@
 import React, { Suspense } from "react";
 import api from "../../../util/api";
 import GameInformation from "@/components/game";
-import { Metadata } from "next";
-import { GamePageInterface } from "../../../types/api";
+import type { Metadata } from "next";
 
 export async function generateMetadata({
   params,
@@ -11,8 +10,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   try {
     const { id } = await params;
-    const response = (await api.get("/api/game/" + id))
-      .data as GamePageInterface;
+    const response = (await api.get("/api/game/" + id)).data;
 
     return {
       title: response.title,
