@@ -19,7 +19,7 @@ export async function generateMetadata({
       description: response.description,
       openGraph: { title: response.title },
     };
-  } catch (e: any) {
+  } catch (e: unknown) {
     console.error(e);
     return {};
   }
