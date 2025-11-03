@@ -2,7 +2,9 @@ import sql from "./db.js";
 import jwt from "jsonwebtoken";
 import { hash, compare } from "./hash.js";
 import { VercelRequest, VercelResponse } from "@vercel/node";
-require("dotenv").config();
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const jwt_key = process.env.JWT_KEY;
 

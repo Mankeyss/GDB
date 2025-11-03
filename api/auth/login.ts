@@ -1,5 +1,5 @@
 import { VercelRequest, VercelResponse } from "@vercel/node";
-import { AccessToken, Login } from "../../util/api/auth.js";
+import { AccessToken, Login } from "@/util/api/auth";
 import cookie from "cookie";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

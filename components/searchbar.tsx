@@ -101,7 +101,7 @@ function Searchbar() {
           placeholder="Search"
         />
       </form>
-      {results != null && focus && (
+      {results != null && results.length > 0 && focus && (
         <div className="h-fit pb-[200px] w-full mt-2 bg-white z-20 text-black rounded-md">
           <ul className="w-[50vw]">
             {results &&
