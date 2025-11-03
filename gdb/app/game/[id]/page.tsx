@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import api from "../../../util/api.js";
+import api from "../../../util/api";
 import GameInformation from "../../../components/game.jsx";
 import { Metadata } from "next";
 import { GamePageInterface } from "../../../../types/api.js";
