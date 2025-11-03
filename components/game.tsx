@@ -13,7 +13,7 @@ const GameInformation: React.FC<GameInformationInterface> = ({ id }) => {
 
   useEffect(() => {
     async function GetData() {
-      const response = await axios.get("/api/game/" + id);
+      const response = await axios.get("/api/game?id=" + id);
 
       setGame(response.data as GamePageInterface);
     }
