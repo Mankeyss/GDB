@@ -1,8 +1,8 @@
 import React, { Suspense } from "react";
-import api from "@/util/api";
-import GameInformation from "@/components/game";
+import api from "../../../util/api.js";
+import GameInformation from "../../../components/game.jsx";
 import { Metadata } from "next";
-import { GamePageInterface } from "../../../../types/api";
+import { GamePageInterface } from "../../../../types/api.js";
 
 export async function generateMetadata({
   params,
