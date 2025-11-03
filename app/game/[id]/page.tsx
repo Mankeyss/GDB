@@ -10,6 +10,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   try {
     const { id } = await params;
+    console.log(id);
     const response = (await api.get("/api/game/" + id)).data;
 
     return {
