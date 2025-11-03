@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import GameCard from "./gamecard";
-import { FeedInterface } from "../../types/api";
+import { FeedInterface } from "../types/api";
 import axios from "axios";
 
 function Feed() {

@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
 import Image from "next/image";
 
-import { AutocompleteInterface } from "../../types/api";
+import { AutocompleteInterface } from "../types/api";
 
 function Searchbar() {
   const inputRef = useRef<HTMLInputElement>(null);
