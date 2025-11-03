@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { GamePageInterface } from "@/types/api";
+import { GamePageInterface } from "../types/api";
 import axios from "axios";
 import Image from "next/image";
 

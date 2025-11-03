@@ -1,8 +1,8 @@
 import React, { Suspense } from "react";
-import api from "@/util/api";
+import api from "../../../util/api.js";
 import GameInformation from "@/components/game";
 import { Metadata } from "next";
-import { GamePageInterface } from "../../../types/api.js";
+import { GamePageInterface } from "../../../types/api";
 
 export async function generateMetadata({
   params,
@@ -15,6 +15,7 @@ export async function generateMetadata({
   return {
     title: response.title,
     description: response.description,
+    openGraph: { title: response.title },
   };
 }
 

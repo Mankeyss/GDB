@@ -3,7 +3,6 @@ import { AccessToken, Login } from "../../util/api/auth.js";
 import cookie from "cookie";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  console.log(req.method);
   if (req.method !== "POST") return res.status(405).end();
   const { mail, password } = req.body;
   if (mail == null || password == null) {
@@ -36,7 +35,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       cookies.push(accessTokenCookie);
     }
 
-    res.setHeader("Set-Header", cookies).status(200).end();
+    res.setHeader("Set-Cookie", cookies).status(200).end();
   } catch {
     return res.status(500).end();
   }
