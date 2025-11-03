@@ -1,3 +1,4 @@
+"use client";
 import React, { Suspense } from "react";
 import api from "../../../util/api";
 import GameInformation from "../../../components/game";
