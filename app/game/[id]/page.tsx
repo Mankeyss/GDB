@@ -1,11 +1,10 @@
-"use client";
 import React, { Suspense } from "react";
-import api from "../../../util/api";
-import GameInformation from "../../../components/game";
-import { Metadata } from "next";
-import { GamePageInterface } from "../../../types/api";
+//import api from "../../../util/api";
+import GameInformation from "@/components/game";
+/*import { Metadata } from "next";
+import { GamePageInterface } from "../../../types/api";*/
 
-export async function generateMetadata({
+/*export async function generateMetadata({
   params,
 }: {
   params: { id: number };
@@ -18,7 +17,7 @@ export async function generateMetadata({
     description: response.description,
     openGraph: { title: response.title },
   };
-}
+}*/
 
 async function Game({ params }: { params: { id: number } }) {
   const { id } = await params;
