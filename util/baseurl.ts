@@ -1,2 +1,2 @@
-const BASE_URL: string = "https://gdb-0.vercel.app";
+const BASE_URL: string = "https://gdatabase.vercel.app";
 export default BASE_URL;
