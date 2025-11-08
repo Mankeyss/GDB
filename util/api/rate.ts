@@ -5,11 +5,37 @@ export default async function Rate(
   user_id: string,
   rating: number
 ) {
-  sql`INSERT INTO user_ratings (user_id, game_id, rating) VALUES(${user_id}, ${id}, ${rating})`;
-  RecalculateRatings(id);
-  return "";
+  return sql.begin(async (sql) => {
+    const result =
+      await sql`SELECT COUNT(*) FROM user_ratings WHERE game_id = ${id} AND user_id = ${user_id}`;
+    if (!result[0] || result[0].count === undefined) {
+      throw new Error("Unexpected query result: no rows or count missing");
+    }
+
+    const exists = result[0].count != 0;
+
+    if (exists) {
+      await sql`UPDATE user_ratings SET rating = ${rating} WHERE game_id = ${id} AND user_id = ${user_id}`;
+    } else {
+      await sql`INSERT INTO user_ratings (user_id, game_id, rating) VALUES(${user_id}, ${id}, ${rating})`;
+    }
+    await RecalculateRatings(id);
+  });
 }
 
-function RecalculateRatings(id: string) {
-  //sql`INSERT INTO ratings (game_id, rating) VALUES(${id}, (SELECT AVG(rating) from user_ratings WHERE game_id = ${id}))`
+async function RecalculateRatings(id: string) {
+  return await sql.begin(async (sql) => {
+    const result =
+      await sql`SELECT COUNT(*) FROM ratings WHERE game_id = ${id}`;
+    if (!result[0] || result[0].count === undefined) {
+      throw new Error("Unexpected query result: no rows or count missing");
+    }
+
+    const exists = result[0].count != 0;
+    await sql`UPDATE ratings SET rating = (SELECT AVG(rating) from user_ratings WHERE game_id = ${id}) WHERE game_id = ${id}`;
+    if (exists) {
+    } else {
+      await sql`INSERT INTO ratings (game_id, rating) VALUES(${id}, (SELECT AVG(rating) from user_ratings WHERE game_id = ${id}))`;
+    }
+  });
 }

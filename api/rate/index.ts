@@ -3,15 +3,15 @@ import Rate from "../../util/api/rate.js";
 import { ValidateToken } from "../../util/api/auth.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (req.method !== "POST") return res.status(405).end();
   const user_id = ValidateToken(req, res);
   const { id } = req.query;
-  if (!id) {
-    return res.status(401);
+  const { rating } = req.body;
+  if (!id || !user_id || !rating) {
+    return res.status(401).end();
   }
 
-  console.log(user_id);
-
-  await Rate(id as string, user_id as string, 2);
+  await Rate(id as string, user_id as string, rating);
 
   return res.status(200).end();
 }

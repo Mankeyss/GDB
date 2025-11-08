@@ -42,7 +42,10 @@ export async function Register(
         throw new Error("Id does not exist");
       }
 
-      return jwt.sign({ id }, jwt_key, { algorithm: "HS256", expiresIn: "1h" });
+      return jwt.sign({ id: id }, jwt_key, {
+        algorithm: "HS256",
+        expiresIn: "1h",
+      });
     });
 
     return token;
@@ -90,7 +93,10 @@ export async function Login(
 
       const id = userRow[0].id;
 
-      return jwt.sign({ id }, jwt_key, { algorithm: "HS256", expiresIn: "1h" });
+      return jwt.sign({ id: id }, jwt_key, {
+        algorithm: "HS256",
+        expiresIn: "1h",
+      });
     });
 
     return token;
@@ -105,7 +111,8 @@ export function AccessToken(refreshToken: string) {
   }
 
   try {
-    return jwt.sign({ refreshToken }, jwt_key, {
+    const id = jwt.verify(refreshToken, jwt_key);
+    return jwt.sign({ id: (id as { id: string }).id }, jwt_key, {
       algorithm: "HS256",
       expiresIn: "15m",
     });
@@ -120,12 +127,11 @@ export function ValidateToken(req: VercelRequest, res: VercelResponse) {
     return false;
   }
 
-  const accessToken = req.cookies.access_token;
+  const accessToken = req.cookies["access-token"];
 
   try {
     const id = jwt.verify(accessToken, jwt_key);
-    //req.user_id = "";
-    return id;
+    return (id as { id: string }).id;
   } catch {
     return res.status(401).end();
     return false;
