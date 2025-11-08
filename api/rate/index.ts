@@ -11,10 +11,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   console.log(user_id);
 
-  const game = await Rate(id as string, user_id as string, 2);
-  if (!game) {
-    return res.status(404);
-  }
+  await Rate(id as string, user_id as string, 2);
 
-  return res.status(200).send(game[0]);
+  return res.status(200).end();
 }
