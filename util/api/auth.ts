@@ -123,11 +123,11 @@ export function ValidateToken(req: VercelRequest, res: VercelResponse) {
   const accessToken = req.cookies.access_token;
 
   try {
-    jwt.verify(accessToken, jwt_key);
+    const id = jwt.verify(accessToken, jwt_key);
     //req.user_id = "";
+    return id;
   } catch {
     return res.status(401).end();
     return false;
   }
-  return true;
 }
