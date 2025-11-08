@@ -32,8 +32,8 @@ async function RecalculateRatings(id: string) {
     }
 
     const exists = result[0].count != 0;
-    await sql`UPDATE ratings SET rating = (SELECT AVG(rating) from user_ratings WHERE game_id = ${id}) WHERE game_id = ${id}`;
     if (exists) {
+      await sql`UPDATE ratings SET rating = (SELECT AVG(rating) from user_ratings WHERE game_id = ${id}) WHERE game_id = ${id}`;
     } else {
       await sql`INSERT INTO ratings (game_id, rating) VALUES(${id}, (SELECT AVG(rating) from user_ratings WHERE game_id = ${id}))`;
     }

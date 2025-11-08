@@ -39,7 +39,26 @@ const GameInformation: React.FC<GameInformationInterface> = ({ id }) => {
         >
           <div className="px-5 pt-2 backdrop-blur-md backdrop-brightness-50 overflow-hidden">
             <div className="flex flex-col">
-              <p className="text-2xl">{game.title}</p>
+              <p className="text-2xl">
+                {game.title}{" "}
+                {!game.rating && (
+                  <span className="px-2 py-1 rounded-md bg-neutral-500">
+                    Not Yet Rated
+                  </span>
+                )}
+                {game.rating && (
+                  <span
+                    className="px-2 py-1 rounded-md"
+                    style={{
+                      backgroundColor: `rgb(${((5 - game.rating) / 4) * 255}, ${
+                        ((game.rating - 1) / 4) * 255
+                      }, 0)`,
+                    }}
+                  >
+                    {game.rating.toFixed(1)}
+                  </span>
+                )}
+              </p>
               <p className="text-neutral-400">{game.release_year}</p>
             </div>
             <div className="flex">

@@ -7,6 +7,16 @@ export default async function Game(id: string): Promise<Array<object> | null> {
     await sql`SELECT url, image_id FROM images WHERE game_id = ${id}`;
   const genreRow = await sql`SELECT genre FROM genres WHERE game_id = ${id}`;
 
+  gameRow[0]["rating"] = null;
+
+  try {
+    const ratingRow =
+      await sql`SELECT rating FROM ratings WHERE game_id = ${id}`;
+    if (ratingRow) {
+      gameRow[0]["rating"] = ratingRow[0]["rating"];
+    }
+  } catch {}
+
   if (!gameRow || !imageRow || !genreRow) {
     return null;
   }

@@ -17,6 +17,7 @@ export interface GamePageInterface {
   description: string;
   background_image: string;
   ranking: number;
+  rating: null | number;
 }
 
 export type genreType = {
