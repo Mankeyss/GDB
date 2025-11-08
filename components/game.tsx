@@ -50,6 +50,7 @@ const GameInformation: React.FC<GameInformationInterface> = ({ id }) => {
                         "h-[337px] w-[600px] mt-2 rounded-2xl hover:scale-105 transition-all shadow-xl/50 object-cover" +
                         (i === 0 ? "" : " ml-[-50px]")
                       }
+                      loading="eager"
                       style={{ zIndex: game.images.length - i }}
                     />
                   );
@@ -71,6 +72,40 @@ const GameInformation: React.FC<GameInformationInterface> = ({ id }) => {
               <span
                 dangerouslySetInnerHTML={{ __html: game.description }}
                 className="backdrop-blur-3xl block px-2 pt-1"
+              />
+            </div>
+          </div>
+          <div className="fixed bg-blue-300 w-[50px] h-[50px] bottom-[15px] right-[15px] rounded-full hover:w-[223px] transition-all flex items-center justify-end hover:[&>*]:translate-x-[0px] overflow-hidden">
+            <div className="w-fit h-[50px] flex items-center justify-between pl-2 pr-2 gap-2 translate-x-[-168px] transition-all">
+              <Image
+                src={"/star-unchecked.svg"}
+                alt="Star icon"
+                width={35}
+                height={35}
+              />
+              <Image
+                src={"/star-unchecked.svg"}
+                alt="Star icon"
+                width={35}
+                height={35}
+              />
+              <Image
+                src={"/star-unchecked.svg"}
+                alt="Star icon"
+                width={35}
+                height={35}
+              />
+              <Image
+                src={"/star-unchecked.svg"}
+                alt="Star icon"
+                width={35}
+                height={35}
+              />
+              <Image
+                src={"/star-unchecked.svg"}
+                alt="Star icon"
+                width={35}
+                height={35}
               />
             </div>
           </div>
