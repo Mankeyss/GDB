@@ -124,7 +124,7 @@ export function ValidateToken(req: VercelRequest, res: VercelResponse) {
 
   try {
     jwt.verify(accessToken, jwt_key);
-    req.user_id = "";
+    //req.user_id = "";
   } catch {
     return res.status(401).end();
     return false;
