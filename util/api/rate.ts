@@ -5,7 +5,7 @@ export default async function Rate(
   user_id: string,
   rating: number
 ) {
-  return sql.begin(async (sql) => {
+  await sql.begin(async (sql) => {
     const result =
       await sql`SELECT COUNT(*) FROM user_ratings WHERE game_id = ${id} AND user_id = ${user_id}`;
     if (!result[0] || result[0].count === undefined) {
@@ -19,8 +19,8 @@ export default async function Rate(
     } else {
       await sql`INSERT INTO user_ratings (user_id, game_id, rating) VALUES(${user_id}, ${id}, ${rating})`;
     }
-    await RecalculateRatings(id);
   });
+  await RecalculateRatings(id);
 }
 
 async function RecalculateRatings(id: string) {
