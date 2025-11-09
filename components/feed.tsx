@@ -72,11 +72,11 @@ function Feed() {
   }, []);
 
   return (
-    <div className="flex items-center justify-baseline gap-2 overflow-x-hidden">
+    <div className="flex items-center justify-baseline gap-0 md:overflow-x-hidden overflow-x-visible">
       <div className="left-0 w-0 z-20">
         <button
           ref={leftButtonRef}
-          className="absolute left-[50px] w-[50px] h-[50px] bg-neutral-600 rounded-full cursor-pointer shadow-xl/30 text-2xl leading-[0] transition-all duration-150"
+          className="absolute left-[50px] w-[50px] h-[50px] bg-neutral-600 rounded-full cursor-pointer shadow-xl/30 text-2xl leading-[0] transition-all duration-150 md:block hidden"
         >
           <strong>&lt;</strong>
         </button>
@@ -94,7 +94,7 @@ function Feed() {
       <div className="right-0 w-0 z-20">
         <button
           ref={rightButtonRef}
-          className="absolute right-[50px] w-[50px] h-[50px] bg-neutral-600 rounded-full cursor-pointer shadow-xl/30 text-2xl leading-[0] transition-all duration-150"
+          className="absolute right-[50px] w-[50px] h-[50px] bg-neutral-600 rounded-full cursor-pointer shadow-xl/30 text-2xl leading-[0] transition-all duration-150 md:block hidden"
         >
           <strong>&gt;</strong>
         </button>

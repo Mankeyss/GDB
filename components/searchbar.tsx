@@ -99,11 +99,13 @@ function Searchbar() {
           type="text"
           className="bg-white px-2 py-1 rounded-md w-[50vw] placeholder:text-neutral-500 text-black"
           placeholder="Search"
+          autoComplete="off"
+          spellCheck="false"
         />
       </form>
       {results != null && results.length > 0 && focus && (
         <div className="h-fit pb-[200px] w-full mt-2 bg-white z-20 text-black rounded-md">
-          <ul className="w-[50vw]">
+          <ul className="md:w-[50vw] md:static w-[100vw] absolute left-0 bg-white">
             {results &&
               results.map((result, i) => {
                 const isGameFocused = i === focusedGame;
