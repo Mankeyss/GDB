@@ -6,13 +6,13 @@ function Login() {
   const mailRef = useRef<HTMLInputElement | null>(null);
   const passwordRef = useRef<HTMLInputElement | null>(null);
 
-  function handleLogin() {
+  async function handleLogin() {
     if (!mailRef.current || !passwordRef.current) return;
 
     const mail = mailRef.current.value;
     const password = passwordRef.current.value;
 
-    axios.post(
+    const res = await axios.post(
       "/api/auth/login",
       {
         mail: mail,
@@ -20,6 +20,10 @@ function Login() {
       },
       { withCredentials: true }
     );
+
+    if (res.data.redirect) {
+      window.location.href = res.data.redirect;
+    }
   }
 
   return (

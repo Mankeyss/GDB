@@ -35,7 +35,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       cookies.push(accessTokenCookie);
     }
 
-    res.setHeader("Set-Cookie", cookies).status(200).end();
+    res
+      .setHeader("Set-Cookie", cookies)
+      .status(200)
+      .json({ redirect: "/" })
+      .end();
   } catch {
     return res.status(500).end();
   }
