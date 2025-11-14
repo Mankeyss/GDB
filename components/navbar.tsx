@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import Searchbar from "./searchbar";
 import Link from "next/link";
 import { useAuth } from "@/lib/authprovider";

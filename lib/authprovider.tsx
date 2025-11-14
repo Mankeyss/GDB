@@ -2,7 +2,11 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import axios from "axios";
 
-const AuthContext = createContext<any>(null);
+interface AuthContextInterface {
+  auth: boolean | null;
+}
+
+const AuthContext = createContext<AuthContextInterface>({ auth: null });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [auth, setAuth] = useState<boolean | null>(null);
