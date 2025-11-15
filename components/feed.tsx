@@ -3,9 +3,12 @@ import React, { useEffect, useRef, useState } from "react";
 import GameCard from "./gamecard";
 import { FeedInterface } from "../types/api";
 import axios from "axios";
+import handleUnauthorized from "@/util/frontend/unauthorized";
 
 function Feed() {
   const [feed, setFeed] = useState<FeedInterface[] | null>(null);
+  const [ratingUI, setRatingUI] = useState<number | null>(null);
+  const [rating, setRating] = useState<number | null>(null);
 
   const leftButtonRef = useRef<HTMLButtonElement>(null);
   const rightButtonRef = useRef<HTMLButtonElement>(null);
@@ -71,6 +74,30 @@ function Feed() {
     }
   }, []);
 
+  useEffect(() => {
+    if (ratingUI === null) return;
+    const retrieveCurrentRating = async () => {
+      try {
+        const response = await axios.get("/api/rate?id=" + ratingUI, {
+          withCredentials: true,
+        });
+        if (response.data.user_rating) {
+          setRating(response.data.user_rating);
+        } else {
+          setRating(0);
+        }
+      } catch (e) {
+        handleUnauthorized(
+          e as { status: number },
+          window,
+          "/game/" + ratingUI
+        );
+      }
+    };
+
+    retrieveCurrentRating();
+  }, [ratingUI]);
+
   return (
     <div className="flex items-center justify-baseline gap-0 md:overflow-x-hidden overflow-x-visible">
       <div className="left-0 w-0 z-20">
@@ -87,7 +114,13 @@ function Feed() {
       >
         {feed?.map((x, i) => {
           return (
-            <GameCard key={i} title={x.title} year={x.release_year} id={x.id} />
+            <GameCard
+              key={i}
+              title={x.title}
+              year={x.release_year}
+              id={x.id}
+              setRatingUI={setRatingUI}
+            />
           );
         })}
       </div>
@@ -99,6 +132,20 @@ function Feed() {
           <strong>&gt;</strong>
         </button>
       </div>
+      {ratingUI !== null && (
+        <div
+          className="w-[100vw] max-w-[100vw] h-[100vh] max-h-[100vh] overflow-hidden z-50 bg-neutral-500/15 absolute left-0 top-0 flex items-center justify-center"
+          onClick={(e) => {
+            e.stopPropagation();
+            setRatingUI(null);
+            setRating(null);
+          }}
+        >
+          {rating !== null && (
+            <div className="bg-neutral-400 w-[60vw] h-[50vh] rounded-2xl"></div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

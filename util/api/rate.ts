@@ -39,3 +39,16 @@ async function RecalculateRatings(id: string) {
     }
   });
 }
+
+export async function RetrieveRating(user_id: string, game_id: string) {
+  return await sql.begin(async (sql) => {
+    const result =
+      await sql`SELECT rating FROM user_ratings WHERE user_id = ${user_id} AND game_id = ${game_id}`;
+
+    if (!result[0]) {
+      return null;
+    }
+
+    return result[0]["user_rating"];
+  });
+}
