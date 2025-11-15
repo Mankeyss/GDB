@@ -1,32 +1,10 @@
-"use client";
-import React, { useEffect } from "react";
-import axios from "axios";
-import handleUnauthorized from "@/util/frontend/unauthorized";
+import React from "react";
 
 function Settings() {
-  useEffect(() => {
-    const RetrieveSettings = async () => {
-      try {
-        await axios.get("/api/settings", { withCredentials: true });
-      } catch (e) {
-        handleUnauthorized(e as { status: number }, window, "/settings");
-      }
-    };
-
-    RetrieveSettings();
-  }, []);
-
   return (
     <div>
       <p className="text-2xl">Account settings</p>
       <div className="flex flex-col gap-2 pl-2">
-        <div>
-          <p className="text-xl">Subtitle</p>
-          <div className="flex items-center">
-            <button>A</button>
-            <button>B</button>
-          </div>
-        </div>
         <div>
           <p className="text-xl">Delete account</p>
           <div className="flex flex-col items-baseline">

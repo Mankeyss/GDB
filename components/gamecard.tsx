@@ -23,8 +23,15 @@ const GameCard: React.FC<GameCardInterface> = ({ title, year, id }) => {
           {title} <span className="text-neutral-400">{year}</span>
         </a>
         <div className="flex items-center justify-center mt-2 mb-5">
-          <button className="bg-neutral-700 text-blue-500 px-4 py-[5px] rounded-full cursor-pointer">
-            &#43; Gamelist
+          <button className="bg-neutral-700 text-blue-500 px-4 py-[5px] rounded-full cursor-pointer flex flex-nowrap gap-1">
+            <Image
+              src={"/star-gamecard.svg"}
+              alt="star-icon"
+              height={18}
+              width={18}
+              className="mb-1"
+            />
+            Rate
           </button>
         </div>
       </div>

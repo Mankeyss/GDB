@@ -36,11 +36,6 @@ function NavBar() {
       <Searchbar />
       <div className="flex gap-5">
         {auth && (
-          <Link href={"/gamelist"} className="md:block hidden">
-            Gamelist
-          </Link>
-        )}
-        {auth && (
           <div>
             <button
               className="cursor-pointer"
@@ -55,9 +50,6 @@ function NavBar() {
               tabIndex={-1}
               className="w-[150px] h-[150px] bg-neutral-500 absolute mt-2 right-0 z-100 flex flex-col items-center justify-around invisible"
             >
-              <Link className="md:hidden block" href={"/gamelist"}>
-                Gamelist
-              </Link>
               <Link href={"/settings"}>Settings</Link>
               <Link href={"/logout"}>Log out</Link>
             </div>
