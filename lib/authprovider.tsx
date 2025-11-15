@@ -14,7 +14,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const response = await axios.get("api/auth/validate", {
+        const response = await axios.get("/api/auth/validate", {
           withCredentials: true,
         });
 

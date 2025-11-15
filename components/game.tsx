@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { GamePageInterface } from "../types/api";
 import Image from "next/image";
 import axios from "axios";
+import handleUnauthorized from "@/util/frontend/unauthorized";
 
 interface GameInformationInterface {
   id: number;
@@ -21,12 +22,16 @@ const GameInformation: React.FC<GameInformationInterface> = ({ id }) => {
     GetData();
   }, [id]);
 
-  function rate(rating: number) {
-    axios.post(
-      "/api/rate?id=" + id,
-      { rating: rating },
-      { withCredentials: true }
-    );
+  async function rate(rating: number) {
+    try {
+      await axios.post(
+        "/api/rate?id=" + id,
+        { rating: rating },
+        { withCredentials: true }
+      );
+    } catch (e: any) {
+      handleUnauthorized(e, window);
+    }
   }
 
   return (
