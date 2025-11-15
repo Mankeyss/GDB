@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/navbar";
 import { AuthProvider } from "@/lib/authprovider";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +32,9 @@ export default function RootLayout({
       >
         <AuthProvider>
           <NavBar />
-          <main className="bg-black">{children}</main>
+          <Suspense>
+            <main className="bg-black">{children}</main>
+          </Suspense>
         </AuthProvider>
       </body>
     </html>

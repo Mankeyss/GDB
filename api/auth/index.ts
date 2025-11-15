@@ -3,7 +3,7 @@ import { AccessToken } from "../../util/api/auth.js";
 import cookie from "cookie";
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
-  const refreshToken = req.cookies.refresh_token;
+  const refreshToken = req.cookies["refresh-token"];
   if (!refreshToken) {
     return res.status(401).end();
   }
@@ -13,7 +13,7 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(401).end();
   }
 
-  const serialized = cookie.serialize("accessToken", accessToken, {
+  const serialized = cookie.serialize("access-token", accessToken, {
     httpOnly: process.env.NODE_ENV === "production",
     sameSite: "strict",
     path: "/",

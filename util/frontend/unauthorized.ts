@@ -1,7 +1,12 @@
 export default async function handleUnauthorized(
   res: { status: number },
-  window: Window
+  window: Window,
+  redirect?: string
 ) {
   if (res.status !== 401) return;
-  window.location.href = "/login";
+  if (!redirect) {
+    window.location.href = "/login";
+  } else {
+    window.location.href = "/login?redirect=" + encodeURIComponent(redirect);
+  }
 }
