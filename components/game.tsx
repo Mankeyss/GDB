@@ -29,8 +29,8 @@ const GameInformation: React.FC<GameInformationInterface> = ({ id }) => {
         { rating: rating },
         { withCredentials: true }
       );
-    } catch (e: any) {
-      handleUnauthorized(e, window);
+    } catch (e) {
+      handleUnauthorized(e as { status: number }, window);
     }
   }
 

@@ -8,8 +8,8 @@ function Settings() {
     const RetrieveSettings = async () => {
       try {
         await axios.get("/api/settings", { withCredentials: true });
-      } catch (e: any) {
-        handleUnauthorized(e, window, "/settings");
+      } catch (e) {
+        handleUnauthorized(e as { status: number }, window, "/settings");
       }
     };
 
