@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { GamePageInterface } from "../types/api";
 import Image from "next/image";
 import axios from "axios";
-import handleUnauthorized from "@/util/frontend/unauthorized";
+import Rate from "./rate-ui";
 
 interface GameInformationInterface {
   id: number;
@@ -21,18 +21,6 @@ const GameInformation: React.FC<GameInformationInterface> = ({ id }) => {
 
     GetData();
   }, [id]);
-
-  async function rate(rating: number) {
-    try {
-      await axios.post(
-        "/api/rate?id=" + id,
-        { rating: rating },
-        { withCredentials: true }
-      );
-    } catch (e) {
-      handleUnauthorized(e as { status: number }, window);
-    }
-  }
 
   return (
     <div>
@@ -108,22 +96,7 @@ const GameInformation: React.FC<GameInformationInterface> = ({ id }) => {
             </div>
           </div>
           <div className="fixed bg-blue-300 w-[50px] h-[50px] bottom-[15px] right-[15px] rounded-full hover:w-[223px] transition-all flex items-center justify-end hover:[&>*]:translate-x-[0px] overflow-hidden">
-            <div className="w-fit h-[50px] flex items-center justify-between pl-2 pr-2 gap-2 translate-x-[-168px] transition-all">
-              {[1, 2, 3, 4, 5].map((x, i) => {
-                return (
-                  <Image
-                    key={i}
-                    src={"/star-unchecked.svg"}
-                    alt="Star icon"
-                    width={35}
-                    height={35}
-                    onClick={() => {
-                      rate(x);
-                    }}
-                  />
-                );
-              })}
-            </div>
+            <Rate className="translate-x-[-168px] pl-2 pr-2" id={id} />
           </div>
         </div>
       )}

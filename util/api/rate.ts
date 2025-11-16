@@ -49,6 +49,6 @@ export async function RetrieveRating(user_id: string, game_id: string) {
       return null;
     }
 
-    return result[0]["user_rating"];
+    return result[0]["rating"];
   });
 }

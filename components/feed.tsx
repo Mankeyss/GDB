@@ -3,12 +3,14 @@ import React, { useEffect, useRef, useState } from "react";
 import GameCard from "./gamecard";
 import { FeedInterface } from "../types/api";
 import axios from "axios";
-import handleUnauthorized from "@/util/frontend/unauthorized";
+import { useAuth } from "@/lib/authprovider";
+import Rate from "./rate-ui";
 
 function Feed() {
   const [feed, setFeed] = useState<FeedInterface[] | null>(null);
   const [ratingUI, setRatingUI] = useState<number | null>(null);
-  const [rating, setRating] = useState<number | null>(null);
+
+  const { auth } = useAuth();
 
   const leftButtonRef = useRef<HTMLButtonElement>(null);
   const rightButtonRef = useRef<HTMLButtonElement>(null);
@@ -74,30 +76,6 @@ function Feed() {
     }
   }, []);
 
-  useEffect(() => {
-    if (ratingUI === null) return;
-    const retrieveCurrentRating = async () => {
-      try {
-        const response = await axios.get("/api/rate?id=" + ratingUI, {
-          withCredentials: true,
-        });
-        if (response.data.user_rating) {
-          setRating(response.data.user_rating);
-        } else {
-          setRating(0);
-        }
-      } catch (e) {
-        handleUnauthorized(
-          e as { status: number },
-          window,
-          "/game/" + ratingUI
-        );
-      }
-    };
-
-    retrieveCurrentRating();
-  }, [ratingUI]);
-
   return (
     <div className="flex items-center justify-baseline gap-0 md:overflow-x-hidden overflow-x-visible">
       <div className="left-0 w-0 z-20">
@@ -132,18 +110,29 @@ function Feed() {
           <strong>&gt;</strong>
         </button>
       </div>
-      {ratingUI !== null && (
+      {ratingUI !== null && auth && (
         <div
           className="w-[100vw] max-w-[100vw] h-[100vh] max-h-[100vh] overflow-hidden z-50 bg-neutral-500/15 absolute left-0 top-0 flex items-center justify-center"
           onClick={(e) => {
             e.stopPropagation();
             setRatingUI(null);
-            setRating(null);
           }}
         >
-          {rating !== null && (
-            <div className="bg-neutral-400 w-[60vw] h-[50vh] rounded-2xl"></div>
-          )}
+          (
+          <div
+            className="bg-neutral-400 w-[60vw] h-[50vh] rounded-2xl flex items-center justify-center"
+            onClick={(e) => {
+              e.stopPropagation();
+            }}
+          >
+            <Rate
+              className="md:scale-100 scale-70 pl-0 pr-0"
+              iconSize={75}
+              id={ratingUI}
+              setRatingUI={setRatingUI}
+            />
+          </div>
+          )
         </div>
       )}
     </div>
