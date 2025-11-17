@@ -116,7 +116,7 @@ function Feed() {
           }}
         >
           <div
-            className="bg-neutral-400 w-[60vw] aspect-[4/2] rounded-2xl flex items-center justify-center rate-square-background"
+            className="bg-neutral-400 w-[60vw] aspect-[2/1] rounded-2xl flex items-center justify-center rate-square-background"
             onClick={(e) => {
               e.stopPropagation();
             }}
