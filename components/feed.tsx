@@ -110,17 +110,16 @@ function Feed() {
           <strong>&gt;</strong>
         </button>
       </div>
-      {ratingUI !== null && auth && (
+      {ratingUI !== null && (
         <div
-          className="w-[100vw] max-w-[100vw] h-[100vh] max-h-[100vh] overflow-hidden z-50 bg-neutral-500/15 absolute left-0 top-0 flex items-center justify-center"
+          className="w-[100vw] max-w-[100vw] h-[100vh] max-h-[100vh] overflow-hidden z-50 bg-neutral-500/15 absolute left-0 top-0 flex items-center justify-center rate-background"
           onClick={(e) => {
             e.stopPropagation();
             setRatingUI(null);
           }}
         >
-          (
           <div
-            className="bg-neutral-400 w-[60vw] h-[50vh] rounded-2xl flex items-center justify-center"
+            className="bg-neutral-400 w-[60vw] aspect-[4/2] rounded-2xl flex items-center justify-center rate-square-background"
             onClick={(e) => {
               e.stopPropagation();
             }}
@@ -132,7 +131,6 @@ function Feed() {
               setRatingUI={setRatingUI}
             />
           </div>
-          )
         </div>
       )}
     </div>

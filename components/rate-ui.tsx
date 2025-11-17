@@ -3,6 +3,7 @@ import React, { Dispatch, SetStateAction, useEffect, useState } from "react";
 import Image from "next/image";
 import axios from "axios";
 import handleUnauthorized from "@/util/frontend/unauthorized";
+import { useAuth } from "@/lib/authprovider";
 
 interface RateInterface {
   id: number;
@@ -19,6 +20,8 @@ const Rate: React.FC<RateInterface> = ({
 }) => {
   const [rating, setRating] = useState<number | null>(null);
   const [hover, setHover] = useState<number | null>(null);
+
+  const { auth } = useAuth();
 
   async function rate(rating: number) {
     try {
@@ -43,9 +46,7 @@ const Rate: React.FC<RateInterface> = ({
         } else {
           setRating(0);
         }
-      } catch (e) {
-        handleUnauthorized(e as { status: number }, window, "/game/" + id);
-      }
+      } catch {}
     }
     fetchRating();
   }, []);

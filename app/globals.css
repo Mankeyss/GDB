@@ -28,3 +28,33 @@ body {
 @utility no-scrollbar {
   @apply [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
 }
+
+.rate-background {
+  animation-name: rate-background-animation;
+  animation-duration: 250ms;
+  background-color: rgb(115, 115, 115, 0.15);
+}
+
+@keyframes rate-background-animation {
+  0% {
+    background-color: rgb(115, 115, 115, 0);
+  }
+
+  100% {
+    background-color: rgb(115, 115, 115, 0.15);
+  }
+}
+
+.rate-square-background {
+  animation-name: rate-square-background-animation;
+  animation-duration: 150ms;
+}
+
+@keyframes rate-square-background-animation {
+  0% {
+    scale: 0;
+  }
+  100% {
+    scale: 1;
+  }
+}
