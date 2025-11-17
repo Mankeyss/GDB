@@ -3,14 +3,11 @@ import React, { useEffect, useRef, useState } from "react";
 import GameCard from "./gamecard";
 import { FeedInterface } from "../types/api";
 import axios from "axios";
-import { useAuth } from "@/lib/authprovider";
 import Rate from "./rate-ui";
 
 function Feed() {
   const [feed, setFeed] = useState<FeedInterface[] | null>(null);
   const [ratingUI, setRatingUI] = useState<number | null>(null);
-
-  const { auth } = useAuth();
 
   const leftButtonRef = useRef<HTMLButtonElement>(null);
   const rightButtonRef = useRef<HTMLButtonElement>(null);
