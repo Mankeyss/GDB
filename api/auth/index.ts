@@ -3,6 +3,7 @@ import { AccessToken } from "../../util/api/auth.js";
 import cookie from "cookie";
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
+  if (req.method !== "GET" && req.method !== "DELETE") res.status(405).end();
   const refreshToken = req.cookies["refresh-token"];
   if (!refreshToken) {
     return res.status(401).end();
