@@ -78,6 +78,7 @@ const Rate: React.FC<RateInterface> = ({
             height={iconSize || 35}
             onClick={() => {
               rate(x);
+              setRating(x);
               setRatingUI ? setRatingUI(null) : 0;
             }}
             onMouseEnter={() => {

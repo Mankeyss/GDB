@@ -33,7 +33,7 @@ export default function RootLayout({
         <AuthProvider>
           <NavBar />
           <Suspense>
-            <main className="bg-black">{children}</main>
+            <main>{children}</main>
           </Suspense>
         </AuthProvider>
       </body>
