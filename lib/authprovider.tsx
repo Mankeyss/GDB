@@ -16,6 +16,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       try {
         const response = await axios.get("/api/auth", {
           withCredentials: true,
+          headers: {
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+          },
         });
 
         if (response.status === 200) {
