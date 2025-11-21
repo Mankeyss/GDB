@@ -6,12 +6,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST" && req.method !== "GET")
     return res.status(405).end();
   const user_id = ValidateToken(req, res);
-  const { rating } = req.body;
   const { id } = req.query;
-  if (!id || !user_id || (req.method === "POST" && !rating)) {
+  if (!id || !user_id) {
     return res.status(401).end();
   }
   if (req.method === "POST") {
+    const { rating } = req.body;
+    if (!rating) {
+      return res.status(401).end();
+    }
     await Rate(id as string, user_id as string, rating);
 
     return res.status(200).end();
