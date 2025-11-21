@@ -30,7 +30,7 @@ const GameInformation: React.FC<GameInformationInterface> = ({ id }) => {
             background: `url(${game.background_image})`,
           }}
         >
-          <div className="px-5 pt-2 backdrop-blur-md backdrop-brightness-50 overflow-hidden">
+          <div className="px-5 pt-2 backdrop-blur-md backdrop-brightness-50 overflow-hidden min-h-[100vh]">
             <div className="flex flex-col">
               <p className="text-2xl">
                 {game.title}{" "}
