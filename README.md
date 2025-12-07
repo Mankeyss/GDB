@@ -1,36 +1,10 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GDB
+<p align="center">
+  <img alt="Screenshot of GDB" src="https://github.com/user-attachments/assets/ed16cfb9-1b3e-4e20-8bbd-4d1627c1fe49">
+</p>
 
-## Getting Started
 
-First, run the development server:
+GDB stands for game database and is similar to IMDB (internet movie database). Built on next.js and typescript, GDB offers a place where users can rate and learn about games before they play or purchase them.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project technologies
+GDB uses next.js together with vercel to deploy the project. There is currently no official deployment of GDB online. The main language used is TypeScript, however JavaScript has a minor use too. Supabase is used to host the data such as game information, user accounts and ratings. User passwords are fully hashed server-side. The project can access the information using PostgreSQL and axios.
